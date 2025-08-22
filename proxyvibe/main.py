@@ -32,7 +32,7 @@ html, body {
             ui.button('Apply').props('unelevated color=yellow-400 text-color=black')
 
     with ui.column().classes('w-full h-screen no-wrap gap-0'):
-        with ui.row().classes('w-full h-14 bg-yellow-400 items-center shadow-md'):
+        with ui.row().classes('w-full h-14 bg-yellow-400 items-center shadow-md relative z-10'):
             ui.button(on_click=lambda: ui.run_javascript("var iframe = document.getElementById('the-iframe'); iframe.src = iframe.src;"), icon='refresh').props('flat color=black').style('margin-left: 10px')
             ui.space()
             ui.button(icon='undo').props('flat color=black')
