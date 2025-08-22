@@ -20,7 +20,7 @@ html, body {
     with ui.column().classes('w-full h-screen no-wrap gap-0'):
         with ui.row().classes('w-full bg-primary text-white items-center'):
             ui.button(icon='arrow_back').props('flat color=white')
-            ui.button(on_click=lambda: ui.run_javascript("document.getElementById('the-iframe').contentWindow.location.reload()"), icon='refresh').props('flat color=white')
+            ui.button(on_click=lambda: ui.run_javascript("var iframe = document.getElementById('the-iframe'); iframe.src = iframe.src;"), icon='refresh').props('flat color=white')
             ui.space()
             ui.button(icon='vaping_rooms').props('flat color=white')
 
