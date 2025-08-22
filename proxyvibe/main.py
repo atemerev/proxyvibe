@@ -1,6 +1,6 @@
 from nicegui import ui
 
-APP_URL = 'https://localhost:8080'
+APP_URL = 'https://localhost:8084'
 
 with ui.header(elevated=True):
     ui.button(on_click=lambda: iframe.reload(), icon='refresh').props('flat color=white')
