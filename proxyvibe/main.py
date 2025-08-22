@@ -53,10 +53,16 @@ html, body {
 
     def update_button_states():
         can_undo = git_state['current_index'] > 0
-        buttons['undo'].props(f'disable={not can_undo}')
+        if can_undo:
+            buttons['undo'].props(remove='disable')
+        else:
+            buttons['undo'].props(add='disable')
 
         can_redo = git_state['current_index'] < len(git_state['history']) - 1
-        buttons['redo'].props(f'disable={not can_redo}')
+        if can_redo:
+            buttons['redo'].props(remove='disable')
+        else:
+            buttons['redo'].props(add='disable')
 
     def reload_iframe():
         ui.run_javascript("var iframe = document.getElementById('the-iframe'); iframe.src = iframe.src;")
