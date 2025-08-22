@@ -1,6 +1,7 @@
 from nicegui import ui
 
 APP_URL = 'http://localhost:8084'
+PROJECT_DIR = '/home/aryeh/devel/vdemo2'
 
 @ui.page('/')
 def main_page():
