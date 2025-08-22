@@ -1,6 +1,6 @@
 from nicegui import ui
 
-APP_URL = 'https://localhost:8084'
+APP_URL = 'http://localhost:8084'
 
 iframe = ui.element('iframe').props(f'src={APP_URL}').classes('w-full h-screen')
 
