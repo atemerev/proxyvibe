@@ -9,5 +9,5 @@ with ui.header(elevated=True):
     ui.button('Vibe code', icon='vaping_rooms').props('flat color=white')
     ui.button(icon='undo').props('flat color=white')
 
-ui.query('.q-page').style('padding: 0')
+ui.query('.q-page').style('padding: 0 !important; height: 100%;')
 ui.run()
