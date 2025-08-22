@@ -21,6 +21,9 @@ html, body {
 .no-resize textarea {
   resize: none !important;
 }
+button[disabled] {
+  opacity: 0.5 !important;
+}
 </style>
 ''')
 
