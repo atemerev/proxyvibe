@@ -2,8 +2,11 @@ from nicegui import ui
 
 APP_URL = 'http://localhost:8084'
 
-@ui.page('/', classes='q-pa-none')
+@ui.page('/')
 def main_page():
+    ui.query('body').style('margin: 0;')
+    ui.query('.q-page').style('padding: 0;')
+
     context = {}
 
     with ui.column().classes('w-full h-screen no-wrap gap-0'):
