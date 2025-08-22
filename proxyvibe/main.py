@@ -4,8 +4,16 @@ APP_URL = 'http://localhost:8084'
 
 @ui.page('/')
 def main_page():
-    ui.query('body').style('margin: 0;')
-    ui.query('.q-page').style('padding: 0;')
+    ui.add_head_html('''
+<style>
+body {
+  margin: 0 !important;
+}
+.q-page {
+  padding: 0 !important;
+}
+</style>
+''')
 
     context = {}
 
