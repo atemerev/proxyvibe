@@ -64,6 +64,14 @@ html, body {
         else:
             buttons['redo'].props(add='disable')
 
+        commit_message = run_git_command(['git', 'log', '-1', '--pretty=%s'])
+        if commit_message:
+            if len(commit_message) > 128:
+                commit_message = commit_message[:125] + '...'
+            buttons['commit_message'].set_text(commit_message)
+        else:
+            buttons['commit_message'].set_text('')
+
     def reload_iframe():
         ui.run_javascript("var iframe = document.getElementById('the-iframe'); iframe.src = iframe.src;")
 
@@ -95,6 +103,7 @@ html, body {
         with ui.row().classes('w-full h-14 bg-yellow-400 items-center shadow-md relative z-10'):
             ui.button(on_click=lambda: ui.run_javascript("var iframe = document.getElementById('the-iframe'); iframe.src = iframe.src;"), icon='refresh').props('flat color=black').style('margin-left: 10px')
             ui.space()
+            buttons['commit_message'] = ui.label().classes('text-xs mr-2 self-center')
             buttons['undo'] = ui.button(icon='undo', on_click=undo).props('flat color=black')
             buttons['redo'] = ui.button(icon='redo', on_click=redo).props('flat color=black disable')
             ui.button('Vibe code', icon='vaping_rooms', on_click=dialog.open).props('unelevated color=amber-500 text-color=black').classes('glow').style('margin-right: 10px')
