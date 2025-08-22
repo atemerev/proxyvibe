@@ -25,6 +25,7 @@ html, body {
             ui.button('Vibe code', icon='vaping_rooms').props('flat color=white')
             ui.button(icon='undo').props('flat color=white')
 
-        context['iframe'] = ui.element('iframe').props(f'src={APP_URL}').classes('w-full flex-1').style('border: none; outline: none;')
+        with ui.element('div').classes('w-full flex-1'):
+            context['iframe'] = ui.element('iframe').props(f'src={APP_URL}').classes('w-full h-full').style('border: none; outline: none;')
 
 ui.run()
