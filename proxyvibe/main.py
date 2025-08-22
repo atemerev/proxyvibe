@@ -22,11 +22,11 @@ html, body {
 
     with ui.dialog() as dialog, ui.card().classes('w-2/3 max-w-2xl'):
         ui.label('Vibe code').classes('text-h6')
-        ui.textarea(label='Prompt for the coding agent').classes('w-full')
+        ui.textarea(label='Prompt for the coding agent').classes('w-full').style('resize: none;')
         output_area = ui.log().classes('w-full h-64 bg-stone-100 p-2 rounded')
         with ui.row().classes('w-full justify-end'):
-            ui.button('Cancel', on_click=dialog.close)
-            ui.button('Apply')
+            ui.button('Cancel', on_click=dialog.close).props('unelevated color=yellow-400 text-color=black')
+            ui.button('Apply').props('unelevated color=yellow-400 text-color=black')
 
     with ui.column().classes('w-full h-screen no-wrap gap-0'):
         with ui.row().classes('w-full h-14 bg-yellow-400 items-center'):
