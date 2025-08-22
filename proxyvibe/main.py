@@ -1,3 +1,4 @@
+import asyncio
 import os
 import subprocess
 
@@ -91,13 +92,42 @@ html, body {
             update_button_states()
             reload_iframe()
 
+    async def run_aider(prompt_message):
+        output_area.clear()
+        command = [
+            'aider',
+            '--model', 'openrouter/google/gemini-2.5-pro',
+            '--no-auto-lint',
+            '--no-attribute-author',
+            '--no-attribute-committer',
+            '--yes-always',
+            '--no-pretty',
+            '--message', prompt_message
+        ]
+        process = await asyncio.create_subprocess_exec(
+            *command,
+            stdout=asyncio.subprocess.PIPE,
+            stderr=asyncio.subprocess.STDOUT,
+            cwd=PROJECT_DIR
+        )
+        while True:
+            line = await process.stdout.readline()
+            if not line:
+                break
+            output_area.push(line.decode('utf-8'))
+        
+        await process.wait()
+        dialog.close()
+        initialize_git_state()
+        reload_iframe()
+
     with ui.dialog() as dialog, ui.card().classes('w-2/3 max-w-2xl'):
         ui.label('Vibe code').classes('text-h6')
         prompt_input = ui.textarea(label='Prompt for the coding agent').classes('w-full no-resize')
-        output_area = ui.log().classes('w-full h-64 bg-stone-100 p-2 rounded')
+        output_area = ui.log().classes('w-full h-64 bg-stone-100 p-2 rounded text-xs font-mono')
         with ui.row().classes('w-full justify-end'):
             ui.button('Cancel', on_click=dialog.close).props('unelevated color=yellow-400 text-color=black')
-            apply_button = ui.button('Apply').props('unelevated color=yellow-400 text-color=black')
+            apply_button = ui.button('Apply', on_click=lambda: run_aider(prompt_input.value)).props('unelevated color=yellow-400 text-color=black')
             apply_button.bind_enabled_from(prompt_input, 'value', backward=bool)
 
     with ui.column().classes('w-full h-screen no-wrap gap-0'):
