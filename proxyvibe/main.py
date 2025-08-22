@@ -6,11 +6,13 @@ APP_URL = 'http://localhost:8084'
 def main_page():
     ui.add_head_html('''
 <style>
-body {
+html, body {
   margin: 0 !important;
-}
-.q-page, .q-page-container {
   padding: 0 !important;
+}
+.q-layout, .q-page-container, .q-page, .nicegui-content {
+  padding: 0 !important;
+  margin: 0 !important;
 }
 </style>
 ''')
@@ -23,6 +25,6 @@ body {
             ui.button('Vibe code', icon='vaping_rooms').props('flat color=white')
             ui.button(icon='undo').props('flat color=white')
 
-        context['iframe'] = ui.element('iframe').props(f'src={APP_URL}').classes('w-full flex-grow').style('border: none;')
+        context['iframe'] = ui.element('iframe').props(f'src={APP_URL}').classes('w-full flex-grow').style('border: none; outline: none;')
 
 ui.run()
