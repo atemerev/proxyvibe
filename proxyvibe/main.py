@@ -9,7 +9,7 @@ def main_page():
 body {
   margin: 0 !important;
 }
-.q-page {
+.q-page, .q-page-container {
   padding: 0 !important;
 }
 </style>
@@ -23,6 +23,6 @@ body {
             ui.button('Vibe code', icon='vaping_rooms').props('flat color=white')
             ui.button(icon='undo').props('flat color=white')
 
-        context['iframe'] = ui.element('iframe').props(f'src={APP_URL}').classes('w-full flex-grow')
+        context['iframe'] = ui.element('iframe').props(f'src={APP_URL}').classes('w-full flex-grow').style('border: none;')
 
 ui.run()
