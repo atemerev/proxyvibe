@@ -36,7 +36,7 @@ html, body {
             ui.button(on_click=lambda: ui.run_javascript("var iframe = document.getElementById('the-iframe'); iframe.src = iframe.src;"), icon='refresh').props('flat color=black').style('margin-left: 10px')
             ui.space()
             ui.button(icon='undo').props('flat color=black')
-            ui.button(icon='vaping_rooms', on_click=dialog.open).props('unelevated color=amber-500 text-color=black').classes('glow').style('margin-right: 10px')
+            ui.button('Vibe code', icon='vaping_rooms', on_click=dialog.open).props('unelevated color=amber-500 text-color=black').classes('glow').style('margin-right: 10px')
 
         with ui.element('div').classes('w-full flex-1'):
             ui.element('iframe').props(f"src={APP_URL} id=the-iframe").classes('w-full h-full').style('border: none; outline: none;')
